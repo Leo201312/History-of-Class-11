@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>11班发展史：第一版</title>
+  <title>AAA</title>
   <style>
     body {
       font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
@@ -15,6 +15,7 @@
       line-height: 1.8;
     }
 
+    /* ===== 密码锁 ===== */
     #lock {
       max-width: 420px;
       margin: 60px auto;
@@ -56,6 +57,7 @@
       display: none;
     }
 
+    /* ===== 主菜单 ===== */
     #menu {
       max-width: 420px;
       margin: 80px auto;
@@ -82,31 +84,10 @@
     }
     .menu-btn:hover { background: #f0f0f0; }
 
+    /* ===== 内容区 ===== */
     .page { display: none; }
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      background: #fff;
-      padding: 32px 28px;
-      border-radius: 8px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
-    h1 {
-      text-align: center;
-      font-weight: 700;
-      font-size: 28px;
-      margin: 0 0 24px;
-    }
-    h2 {
-      text-align: center;
-      font-weight: 700;
-      font-size: 20px;
-      margin: 32px 0 14px;
-    }
-    p, li { font-size: 15px; }
-    ul { padding-left: 20px; }
-    .note { font-size: 14px; color: #555; }
 
+    /* ===== 游戏王页面 ===== */
     #ygoproxy .big {
       text-align: center;
       font-weight: 700;
@@ -119,6 +100,10 @@
       font-size: 15px;
       color: #555;
       margin-top: 12px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 28px;
     }
 
     .back {
@@ -132,143 +117,607 @@
       text-decoration: underline;
     }
 
-    #gameBox {
-      max-width: 800px;
+    /* ===== 小恐龙游戏页面 ===== */
+    #dino .wrap {
+      max-width: 900px;
       margin: 0 auto;
       background: #fff;
-      padding: 20px;
+      padding: 24px;
       border-radius: 8px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
-    #dinoCanvas {
+    #dino canvas {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+    #dino .tip {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-top: 10px;
+    }
+
+    /* ===== 抽卡机：白底 + 金色边框 ===== */
+    #gacha { max-width: 760px; margin: 0 auto; }
+    #gacha .g-wrap {
+      background: #ffffff;
+      border: 1px solid #d4af37;
+      border-radius: 16px;
+      padding: 28px 22px 30px;
+      box-shadow: 0 8px 28px rgba(184, 134, 11, 0.12);
+      color: #111827;
+    }
+    #gacha .g-title {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #111827;
+      margin: 0;
+    }
+    #gacha .g-title::after {
+      content: "";
+      display: block;
+      width: 68px;
+      height: 2px;
+      margin: 8px auto 0;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    }
+    #gacha .g-money {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #8a6512;
+      margin: 10px 0 4px;
+    }
+    #gacha .g-sub {
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+      margin: 0 0 16px;
+      line-height: 1.8;
+      padding: 0 4px;
+    }
+
+    /* 卡组选择 */
+    #gacha .g-packs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    #gacha .g-pack {
+      display: block;
       width: 100%;
-      border: 1px solid #ccc;
+      text-align: center;
+      padding: 22px 16px;
+      border-radius: 14px;
+      border: 1px solid #d4af37;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(184, 134, 11, 0.10);
+      transition: background .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    #gacha .g-pack:hover {
+      background: #fdf8ec;
+      border-color: #b8860b;
+      box-shadow: 0 6px 22px rgba(184, 134, 11, 0.22);
+    }
+    #gacha .g-pack-name {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      color: #7a5a0d;
+      letter-spacing: 2px;
+    }
+    #gacha .g-pack-sub {
+      display: block;
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    /* 通关目标三件套 */
+    #gacha .g-goals {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    #gacha .g-goal {
+      border: 1px solid #e8d9a8;
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 11px;
+      color: #6b7280;
+      line-height: 1.6;
+      background: #fdfaf1;
+    }
+    #gacha .g-goal b {
+      display: block;
+      font-size: 15px;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+    #gacha .g-goal.ok {
+      border-color: #d4af37;
+      background: #fbf3d9;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.22);
+    }
+    #gacha .g-goal.ok b { color: #8a6512; }
+
+    #gacha .g-stage {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+      min-height: 224px;
+      align-items: center;
+    }
+    #gacha .g-card {
+      width: 152px;
+      height: 214px;
+      perspective: 900px;
+    }
+    #gacha .g-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      transition: transform .55s cubic-bezier(.4,1.5,.5,1);
+    }
+    #gacha .g-card.show .g-inner { transform: rotateY(180deg); }
+    #gacha .g-face {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      box-sizing: border-box;
+      border-radius: 12px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
       background: #fff;
     }
+    #gacha .g-back {
+      background: repeating-linear-gradient(45deg, #fdf8ec, #fdf8ec 9px, #f2e4c0 9px, #f2e4c0 18px);
+      border: 2px solid #d4af37;
+      color: #c9a227;
+      font-size: 46px;
+      font-weight: 700;
+    }
+    #gacha .g-front {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      border: 2px solid #d4af37;
+      box-shadow: 0 10px 24px rgba(184, 134, 11, 0.16);
+    }
+    #gacha .g-front .g-rar {
+      font-size: 12px;
+      letter-spacing: 2px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #fbf3d9;
+      color: #8a6512;
+      margin-bottom: 8px;
+    }
+    #gacha .g-front .g-art {
+      font-size: 34px;
+      line-height: 1;
+      margin: 2px 0 8px;
+    }
+    #gacha .g-front .g-name {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0 8px;
+      line-height: 1.4;
+      color: #111827;
+    }
+    #gacha .g-front .g-type {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 8px;
+      padding: 0 8px;
+    }
+
+    /* 六档稀有度：边框由浅金到深金，颜色仍靠文字区分 */
+    #gacha .g-front.r0 { border-color: #e8d9a8; color: #6b7280; }
+    #gacha .g-front.r1 { border-color: #ddc47a; color: #2563eb; }
+    #gacha .g-front.r2 { border-color: #d4af37; color: #16a34a; }
+    #gacha .g-front.r3 { border-color: #b8860b; color: #9333ea; }
+    #gacha .g-front.r4 {
+      border-color: #b8860b;
+      color: #b45309;
+      background: linear-gradient(180deg, #fffdf3, #ffffff 65%);
+      box-shadow: 0 0 26px rgba(212, 175, 55, 0.35);
+    }
+    #gacha .g-front.r5 {
+      border-color: #d4af37;
+      color: #be185d;
+      background: linear-gradient(135deg, #fff8e6, #fdf1f6, #f6fbf3, #fffdf3);
+      box-shadow: 0 0 32px rgba(212, 175, 55, 0.5);
+      animation: gholo 4s linear infinite;
+    }
+    @keyframes gholo { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+
+    #gacha .g-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    #gacha .g-btns button {
+      min-width: 118px;
+      padding: 13px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid #d4af37;
+      background: #ffffff;
+      color: #8a6512;
+      transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    #gacha .g-btns button:hover {
+      background: #fdf8ec;
+      border-color: #b8860b;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.28);
+    }
+    #gacha .g-btns button.g-main {
+      border: 2px solid #b8860b;
+      background: #ffffff;
+      color: #7a5a0d;
+    }
+    #gacha .g-btns button.g-main:hover { background: #fbf3d9; }
+
+    #gacha .g-info {
+      text-align: center;
+      font-size: 14px;
+      color: #4b5563;
+      min-height: 22px;
+      margin-bottom: 4px;
+    }
+    #gacha .g-pity {
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+      line-height: 1.8;
+    }
+    #gacha .g-ten {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 6px 0 16px;
+    }
+    #gacha .g-mini {
+      border-radius: 8px;
+      border: 1px solid #e8d9a8;
+      background: #ffffff;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(8px) scale(.9);
+      animation: gpop .3s ease forwards;
+      word-break: break-all;
+      color: #374151;
+    }
+    #gacha .g-mini b { display: block; font-size: 12px; margin-bottom: 2px; }
+    #gacha .g-mini.r0 { color: #6b7280; border-color: #e8d9a8; }
+    #gacha .g-mini.r1 { color: #2563eb; border-color: #ddc47a; }
+    #gacha .g-mini.r2 { color: #16a34a; border-color: #d4af37; }
+    #gacha .g-mini.r3 { color: #9333ea; border-color: #b8860b; }
+    #gacha .g-mini.r4 { color: #b45309; border-color: #b8860b; background: #fffdf3; }
+    #gacha .g-mini.r5 {
+      color: #be185d;
+      border-color: #d4af37;
+      background: linear-gradient(135deg, #fff8e6, #fdf1f6, #f6fbf3);
+    }
+    @keyframes gpop { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    #gacha .g-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #6b7280;
+      border-top: 1px solid #e8d9a8;
+      padding-top: 14px;
+      margin-top: 6px;
+    }
+    #gacha .g-album {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    #gacha .g-slot {
+      border: 1px dashed #e0cda0;
+      border-radius: 10px;
+      padding: 8px 5px;
+      text-align: center;
+      font-size: 11px;
+      color: #9ca3af;
+      line-height: 1.5;
+      word-break: break-all;
+      background: #fdfaf1;
+    }
+    #gacha .g-slot b { font-size: 12px; color: #374151; }
+    #gacha .g-slot.own {
+      border-style: solid;
+      color: #374151;
+      background: #ffffff;
+      border-color: #ddc47a;
+    }
+    #gacha .g-slot.own.r1 { border-color: #ddc47a; }
+    #gacha .g-slot.own.r2 { border-color: #d4af37; }
+    #gacha .g-slot.own.r3 { border-color: #b8860b; }
+    #gacha .g-slot.own.r4 { border-color: #b8860b; background: #fffdf3; }
+    #gacha .g-slot.own.r5 {
+      border-color: #d4af37;
+      background: linear-gradient(135deg, #fff8e6, #fdf1f6, #f6fbf3);
+    }
+    #gacha .g-slot span { display: block; font-size: 10px; color: #6b7280; }
+    #gacha .g-sellall {
+      background: #ffffff;
+      color: #8a6512;
+      border: 1px solid #b8860b;
+      border-radius: 8px;
+      font-size: 12px;
+      padding: 6px 11px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+    #gacha .g-sellall:hover { background: #b8860b; color: #fff; border-color: #b8860b; }
+    #gacha .g-reset {
+      background: none;
+      border: none;
+      color: #6b7280;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+    #gacha .g-restart {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+      margin-left: 12px;
+    }
+    #gacha .g-sell {
+      margin-top: 7px;
+      padding: 5px 10px;
+      font-size: 11px;
+      background: #ffffff;
+      color: #8a6512;
+      border: 1px solid #d4af37;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    #gacha .g-sell:hover { background: #fdf8ec; }
+
+    /* 重来确认弹窗 */
+    .g-modal-mask {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, .35);
+      display: none;
+      align-items: center; justify-content: center;
+      z-index: 999;
+    }
+    .g-modal-mask.show { display: flex; }
+    .g-modal {
+      background: #ffffff;
+      border: 1px solid #d4af37;
+      border-radius: 14px;
+      padding: 24px 22px;
+      width: 300px;
+      text-align: center;
+      color: #111827;
+      box-shadow: 0 20px 50px rgba(184, 134, 11, .22);
+    }
+    .g-modal p { font-size: 16px; margin: 0 0 18px; }
+    .g-modal .g-modal-btns { display: flex; gap: 12px; justify-content: center; }
+    .g-modal .g-modal-btns button {
+      min-width: 80px; padding: 10px 0;
+      border-radius: 8px; border: 1px solid #d4af37; cursor: pointer; font-size: 15px;
+      background: #fff;
+      color: #8a6512;
+    }
+    .g-modal .g-yes { background: #b8860b; color: #fff; border-color: #b8860b; font-weight: 700; }
+    .g-modal .g-no { background: #fffdf3; color: #374151; }
+
+    /* 通关界面 */
+    .g-over {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, .45);
+      display: none;
+      align-items: center; justify-content: center;
+      z-index: 1000;
+    }
+    .g-over.show { display: flex; }
+    .g-over-box {
+      width: 330px;
+      padding: 30px 22px 24px;
+      border-radius: 18px;
+      text-align: center;
+      background: #ffffff;
+      border: 2px solid #d4af37;
+      box-shadow: 0 24px 60px rgba(184, 134, 11, .3);
+      color: #111827;
+    }
+    .g-over-title {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #8a6512;
+      margin-bottom: 10px;
+    }
+    .g-over-sub { font-size: 14px; color: #6b7280; line-height: 1.7; margin-bottom: 14px; }
+    .g-over-info {
+      font-size: 15px;
+      color: #374151;
+      line-height: 1.9;
+      background: #fffdf3;
+      border: 1px solid #e8d9a8;
+      border-radius: 10px;
+      padding: 10px 8px;
+      margin-bottom: 18px;
+    }
+    .g-over-btn {
+      width: 100%;
+      padding: 13px 0;
+      font-size: 17px;
+      font-weight: 700;
+      border: 1px solid #b8860b;
+      border-radius: 10px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #f5e6b4, #d4af37);
+      color: #3a2e08;
+    }
+    .g-over-btn:hover { background: linear-gradient(180deg, #f8edc6, #e0bd4c); }
   </style>
 </head>
 <body>
 
+  <!-- ===== 视图：密码锁 ===== -->
   <div id="lock">
     <h3>请输入访问密码</h3>
-    <input type="password" id="pwd" placeholder="密码">
+    <input type="password" id="pwd" placeholder="密码" autocomplete="off">
     <button id="btn">进入</button>
     <div class="err" id="err">密码错误，无法查看</div>
   </div>
 
+  <!-- ===== 视图：主菜单 ===== -->
   <div id="menu" class="page">
     <h2>请选择内容</h2>
-    <button class="menu-btn" data-page="history">11班发展史</button>
     <button class="menu-btn" data-page="ygoproxy">游戏王</button>
-    <button class="menu-btn" data-page="dinogame">GAME</button>
+    <button class="menu-btn" data-page="gacha">抽卡机</button>
+    <button class="menu-btn" data-page="dino">GAME</button>
   </div>
 
-  <div id="history" class="page">
-    <button class="back" data-page="menu">← 返回菜单</button>
-    <div class="container">
-      <h1>《11班发展史：第一版》</h1>
-
-      <h2>序</h2>
-      <p>本书计划于2026年10月1日开始编写，共有两个版本。第一版主编为7M，第二版主编为WX22，全书素材由17D整理。创作的契机来自17D与7M一次闲聊，从那天起，两人开始商讨具体的编写方案。9月30日，WX22加入，三人一同着手创作《11班发展史》。</p>
-      <p>《11班发展史：第一版》文风客观严谨，不带个人偏向；第二版风格轻松风趣，WX22使用了不少生动比喻，让读者在轻松的氛围里了解11班发生的各类故事。</p>
-      <p>接下来，就让我们一同阅读《11班发展史：第一版》。</p>
-
-      <h2>班级档案</h2>
-      <p>11班共计45人，23号及之后为女生。</p>
-      <ul>
-        <li>1K，组长</li>
-        <li>AB2，3P 的好友</li>
-        <li>3P，大家眼中知识面广、思维灵活，被同学戏称“拉瓦锡”“最强大脑”</li>
-        <li>CE4，7M、WX22 的好友</li>
-        <li>5X，地理课代表，美术课上一坐一站的对比，被美术老师评价很有特点</li>
-        <li>FG6，道法课代表</li>
-        <li>7M，《11班发展史》发起者、主编与审核，数学课代表</li>
-        <li>HK8，多次和同学发生争执、冲突，嗓音沙哑</li>
-        <li>9T，生物课代表，曾多次参与矛盾冲突</li>
-        <li>JL10，有过违纪冲突记录，平时相对安静</li>
-        <li>11R，纪律委员，成绩优异</li>
-        <li>MN12，平时说话习惯不好</li>
-        <li>13B</li>
-        <li>OP14，经常串班，被同学们戏称“外交部部长”</li>
-        <li>15N</li>
-        <li>QR16</li>
-        <li>17D</li>
-        <li>ST18，语文课代表</li>
-        <li>19Q，英语课代表、班长，处事公正，认真负责</li>
-        <li>UV20</li>
-        <li>21Z，曾任数学课代表，后调整岗位，现任宣传委员，容易情绪激动，言语习惯欠佳</li>
-        <li>WX22，数学课代表、计算机课代表、人工智能课代表，和43L之间有很多有趣的相处小故事</li>
-        <li>23H，学习标兵</li>
-        <li>YZ24</li>
-        <li>25J，语文课代表、劳动委员</li>
-        <li>AD26，组长</li>
-        <li>27W</li>
-        <li>BH28，宣传委员</li>
-        <li>29F</li>
-        <li>CJ30，大队委员、英语课代表、班长</li>
-        <li>31Y</li>
-        <li>DK32</li>
-        <li>33C</li>
-        <li>EL34</li>
-        <li>35S</li>
-        <li>FI36</li>
-        <li>37V</li>
-        <li>GK38</li>
-        <li>39U，历史课代表、文艺委员</li>
-        <li>HN40，副班长、体育委员</li>
-        <li>41G，学习委员、生物课代表</li>
-        <li>IP42，美术课代表</li>
-        <li>43L，纪律委员、计算机课代表、人工智能课代表</li>
-        <li>JO44</li>
-        <li>45E</li>
-      </ul>
-      <p class="note">资料收集时间：2026年</p>
-
-      <h2>9.18 课间冲突事件</h2>
-      <p>音乐课课间，21Z与HK8发生争执。据在场同学回忆，起因是双方互相言语争执，矛盾不断升级，21Z情绪失控率先动手，口角冲突演变为肢体摩擦。好在多名同学及时上前拉开两人，没有造成更严重的后果。</p>
-      <p>事后班主任张老师（同时担任体育老师）对二人进行批评教育，化解了大部分矛盾，后续两人偶尔仍会发生口角。</p>
-      <p class="note">注：本书正式编写从10月1日启动，但相关事件素材从9月就开始收集。</p>
-
-      <h2>9.24 班级重要调整日</h2>
-      <p>这是开学之后11班十分关键的一天，当天接连发生两起冲突。</p>
-      <p>上午9:07，UV20与OP14在教室后门发生激烈冲突，争执地点从后门一直到垃圾桶旁。当时仅有19Q、11R两名班干部上前劝阻，CJ30、HN40立刻去向张老师报告。冲突中两人都有受伤：UV20右手小拇指受伤，OP14手臂被撞击，本身的甲沟炎加重，上午便回家休养。冲突过程里，UV20碰倒了OP14的课桌，AB2多次帮忙扶起桌子，这一举动让UV20情绪更加激动。</p>
-      <p>不久后的语文课上，21Z和语文老师产生分歧。21Z被罚站期间蹲下系鞋带，老师认为该行为影响课堂秩序，21Z提出：自己系鞋带没有发出声音，并且认为罚站属于体罚。语文老师和他沟通，说明如果放任大家随意做自己的事，课堂秩序无法维持，短时罚站并不属于体罚。</p>
-      <p>中午，张老师召集会议，对UV20、OP14的冲突事件进行严肃处理，会议最后张老师说：“这件事性质很恶劣，不符合一名中学生的行为规范，希望这是11班最后一次打架事件。”话音落下，午自习下课铃响起，12:45，新的11班班级管理氛围正式确立。同一时间，21Z也在接受语文老师的教育。</p>
-      <p>事情并没有就此结束。下午开展班干部评价问卷调查，WX22写下了不少对43L、HN40两位班干部的不同看法。问卷没有署名，但经过老师询问，WX22主动说明是自己填写。之后语文课他向老师解释自己的想法，沟通之后，他的意见没有被采纳。</p>
-      <p>这一天发生了多件大事，值得全班同学记住。</p>
-
-      <h2>10.22 课堂矛盾事件</h2>
-      <p>10月22日星期四，班级发生两起矛盾。</p>
-      <p>上午课间，21Z在教室内撕毁语文书和校本练习册，拿着撕碎的纸片在教室里走动。上午语文课，他再次拿出撕碎的书页，和语文老师产生争论，依旧提出“罚站就是体罚”的观点。之后他情绪慢慢平复，这件事暂时平息。</p>
-      <p>同一天下午英语课，正在分发试卷准备测试，时间比较紧张。HK8在慢慢传递试卷，组长39U担心耽误大家答题，上前把试卷取回。HK8当场大声争辩，英语老师制止他大声喧哗，HK8解释缘由，老师指出他高声吵闹扰乱课堂纪律，随即联系班主任。之后CJ30陪同HK8去班主任办公室，HK8事后提交检讨，本次事件到此结束。</p>
-
-      <h2>10.27 篮球场矛盾事件</h2>
-      <p>每周二最后一节晚课是班级活动时间，同学们可以自主选择篮球、足球等活动。学校篮球场数量有限，各班轮流使用，那段时间11班已经连续三周没有排到篮球场。21Z十分喜爱篮球，因此心里积攒了不少情绪。</p>
-      <p>活动进行到一半，张老师安排7M、WX22、AB2、ST18、CE4等人去别的班级空余篮球场打球，21Z则被老师留下来单独谈话。临近下课，谈话结束，21Z想要加入他们打球，但两支队伍人数已满，大家都不同意替换已有队员。21Z十分失落，一直蹲在篮球场边上，临近整队的时候，他突然起身冲向最先拒绝他加入的7M。7M及时躲开，跑回队伍。</p>
-      <p>下课后张老师留下男生，听取7M说明事情经过；放学后，张老师和21Z的妈妈（在校任职数学老师）沟通，本次纠纷处理完毕。</p>
-
-      <h2>11.23 同学冲突复盘</h2>
-      <p>11月23日下午，OP14和JL10发生冲突，是这段时间里比较激烈的一次争执。根据当事人和目击者描述：</p>
-      <p>JL10课间比较吵闹，不断大声说话，OP14当时趴在桌上休息，被吵闹声打扰，两人先是口头争吵，随后扭打在一起，互相拉扯、试图把对方摔倒。1K第一时间上前劝阻，但两人情绪激动，没能分开。之后多名班干部一同上前拉开二人，班长CJ30马上向班主任汇报情况。</p>
-      <p>当天中午，张老师针对这件事开展复盘，告知大家：已经联系双方家长，家长之间互相沟通致歉。事件虽然上报学校，但班主任申请由班级内部处理，希望这是11班最后一次打架事件。事件就此收尾。</p>
-    </div>
-  </div>
-
+  <!-- ===== 视图：游戏王 ===== -->
   <div id="ygoproxy" class="page">
     <button class="back" data-page="menu">← 返回菜单</button>
-    <div class="container">
-      <div class="big">自制卡组</div>
-      <div class="credit">7M、WX22共同创作</div>
-    </div>
+    <div class="big">自制卡组</div>
+    <div class="credit">7M、WX22共同创作</div>
   </div>
 
-  <div id="dinogame" class="page">
+  <!-- ===== 视图：抽卡机 ===== -->
+  <div id="gacha" class="page">
     <button class="back" data-page="menu">← 返回菜单</button>
-    <div id="gameBox">
-      <canvas id="dinoCanvas" width="800" height="200"></canvas>
+
+    <!-- 卡组选择 -->
+    <div id="gSelect">
+      <div class="g-wrap">
+        <div class="g-title">抽卡机</div>
+        <div class="g-sub">先选一个卡组，两个卡组的进度、金币、卡册互不影响</div>
+        <div class="g-packs">
+          <button class="g-pack" data-pack="hope">
+            <span class="g-pack-name">No.39 希望皇霍普</span>
+            <span class="g-pack-sub">44 张卡 · 图鉴需 30 张 · 目标 8000 金币 · 至少 1 种神话</span>
+          </button>
+          <button class="g-pack" data-pack="red">
+            <span class="g-pack-name">红莲</span>
+            <span class="g-pack-sub">36 张卡 · 图鉴需 24 张 · 目标 8000 金币 · 至少 1 种神话</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 抽卡机主体 -->
+    <div id="gMain" style="display:none">
+      <button class="back" id="gBackSel">← 换个卡组</button>
+      <div class="g-wrap">
+        <div class="g-title" id="gTitle">抽卡机</div>
+        <div class="g-money" id="gMoney">金币：1000</div>
+        <div class="g-sub">单抽 50 · 十连 500 · 二十连 1000 ｜ 售价：普通20 · 稀有50 · 精良100 · 史诗200 · 传说500 · 神话1000</div>
+
+        <div class="g-goals" id="gGoals"></div>
+
+        <div class="g-stage">
+          <div class="g-card" id="gCard">
+            <div class="g-inner">
+              <div class="g-face g-back">?</div>
+              <div class="g-face g-front r0" id="gFront">
+                <div class="g-rar">待抽取</div>
+                <div class="g-art">◆</div>
+                <div class="g-name">点下面按钮开包</div>
+                <div class="g-type">游戏王主题</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="g-btns">
+          <button id="gDraw1">抽 1 张（50）</button>
+          <button id="gDraw10">十连（500）</button>
+          <button id="gDraw20" class="g-main">二十连（1000）</button>
+        </div>
+
+        <div class="g-info" id="gInfo">还没有抽过卡</div>
+        <div class="g-pity" id="gPity"></div>
+        <div class="g-ten" id="gTen"></div>
+
+        <div class="g-bar">
+          <span id="gStat">抽卡 0 次 ｜ 图鉴 0 / 44</span>
+          <span>
+            <button class="g-sellall" id="gSellAll">一键卖出全部</button>
+            <button class="g-reset" id="gReset">清空卡册</button>
+            <button class="g-restart" id="gRestart">重新开始</button>
+          </span>
+        </div>
+        <div class="g-album" id="gAlbum"></div>
+
+        <div class="g-modal-mask" id="gModal">
+          <div class="g-modal">
+            <p>是否要重来？</p>
+            <div class="g-modal-btns">
+              <button class="g-yes" id="gYes">是</button>
+              <button class="g-no" id="gNo">否</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 通关界面 -->
+      <div class="g-over" id="gOver">
+        <div class="g-over-box" id="gOverBox">
+          <div class="g-over-title" id="gOverTitle">恭喜通关</div>
+          <div class="g-over-sub" id="gOverSub">达成全部目标即通关</div>
+          <div class="g-over-info" id="gOverInfo"></div>
+          <button class="g-over-btn" id="gOverBtn">重新开始</button>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- ===== 视图：GAME（小恐龙） ===== -->
+  <div id="dino" class="page">
+    <button class="back" data-page="menu">← 返回菜单</button>
+    <div class="wrap">
+      <canvas id="dinoCanvas" width="900" height="260"></canvas>
+      <div class="tip">按 空格 / ↑ / 点击屏幕 跳跃，↓ 下蹲，躲开仙人掌。游戏结束后按空格或点击重新开始。</div>
+    </div>
+  </div>
+
+  <!-- ===== 路由与密码 ===== -->
   <script>
     const PASSWORD = "131206140622";
     const lock = document.getElementById("lock");
@@ -278,9 +727,16 @@
     const pages = document.querySelectorAll(".page");
 
     function showPage(id) {
-      pages.forEach(p => p.style.display = "none");
+      pages.forEach(function (p) { p.style.display = "none"; });
       document.getElementById(id).style.display = "block";
-      if (id === "dinogame") startDinoGame();
+      if (typeof window.dgStart === "function") {
+        if (id === "dino") window.dgStart();
+        else window.dgStop();
+      }
+      if (typeof window.gachaOnShow === "function") {
+        if (id === "gacha") window.gachaOnShow();
+        else window.gachaOnHide();
+      }
     }
 
     function check() {
@@ -297,103 +753,705 @@
       if (e.key === "Enter") check();
     });
 
-    document.querySelectorAll("[data-page]").forEach(el => {
+    document.querySelectorAll("[data-page]").forEach(function (el) {
       el.addEventListener("click", function () {
         showPage(this.dataset.page);
       });
     });
+  </script>
 
-    // 小恐龙游戏
-    let canvas, ctx;
-    let dino, cactus, ground, score, gameOver, speed;
-    let jumpForce, gravity, isJumping;
-    let gameLoopId;
+  <!-- ===== GAME：小恐龙跑酷 ===== -->
+  <script>
+    const dCanvas = document.getElementById("dinoCanvas");
+    const dctx = dCanvas.getContext("2d");
+    const DW = dCanvas.width, DH = dCanvas.height;
+    const DGROUND = DH - 40;
 
-    function startDinoGame() {
-      if (gameLoopId) cancelAnimationFrame(gameLoopId);
-      canvas = document.getElementById("dinoCanvas");
-      ctx = canvas.getContext("2d");
-      score = 0;
-      speed = 6;
-      gameOver = false;
-      isJumping = false;
-      jumpForce = 0;
-      gravity = 0.6;
-      dino = {x: 50, y: 140, w: 40, h: 60};
-      cactus = {x: canvas.width, y: 150, w: 20, h: 50};
-      ground = {x: 0, y: 190};
+    const dgDino = { x: 80, y: DGROUND, w: 44, h: 48, vy: 0, jumping: false, ducking: false };
+    let dgObstacles = [], dgClouds = [];
+    let dgSpeed = 5, dgScore = 0, dgOver = false;
+    let dgFrame = 0, dgLastOb = 0, dgLastCloud = 0, dgGround = 0;
+    let dgRunning = false, dgAnimId = null;
 
-      function jump() {
-        if (!isJumping && !gameOver) {
-          isJumping = true;
-          jumpForce = -14;
-        }
-      }
-      function resetGame() {
-        score = 0;
-        speed = 6;
-        gameOver = false;
-        cactus.x = canvas.width;
-        dino.y = 140;
-      }
-      function draw() {
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(0,0,canvas.width,canvas.height);
-        ctx.fillStyle="#222";
-        //地面
-        ctx.fillRect(ground.x, ground.y, canvas.width, 10);
-        //恐龙
-        ctx.fillRect(dino.x, dino.y, dino.w, dino.h);
-        //仙人掌
-        ctx.fillRect(cactus.x, cactus.y, cactus.w, cactus.h);
-        //分数
-        ctx.font="20px sans-serif";
-        ctx.fillText("Score: " + score, 650,30);
-        if (gameOver) {
-          ctx.fillText("GAME OVER", 320,100);
-        }
-      }
-      function update() {
-        if (gameOver) return;
-        if (isJumping) {
-          dino.y += jumpForce;
-          jumpForce += gravity;
-          if (dino.y >= 140) {
-            dino.y = 140;
-            isJumping = false;
-          }
-        }
-        cactus.x -= speed;
-        if (cactus.x < -30) {
-          cactus.x = canvas.width + Math.random()*200;
-          score += 1;
-          speed += 0.05;
-        }
-        //碰撞检测
-        if (dino.x < cactus.x + cactus.w &&
-            dino.x + dino.w > cactus.x &&
-            dino.y < cactus.y + cactus.h &&
-            dino.y + dino.h > cactus.y) {
-          gameOver = true;
-        }
-      }
-      function loop() {
-        update();
-        draw();
-        gameLoopId = requestAnimationFrame(loop);
-      }
-      document.onkeydown = (e) => {
-        if (e.code === "Space" || e.code === "ArrowUp") {
-          if (gameOver) resetGame();
-          else jump();
-        }
-      }
-      canvas.onclick = () => {
-        if (gameOver) resetGame();
-        else jump();
-      }
-      loop();
+    function dgReset() {
+      dgDino.y = DGROUND; dgDino.vy = 0;
+      dgDino.jumping = false; dgDino.ducking = false;
+      dgObstacles = []; dgClouds = [];
+      dgSpeed = 5; dgScore = 0; dgOver = false;
+      dgFrame = 0; dgLastOb = 0; dgLastCloud = 0; dgGround = 0;
     }
+
+    function dgOnDinoPage() {
+      return document.getElementById("dino").style.display === "block";
+    }
+
+    function dgJump() {
+      if (!dgOnDinoPage()) return;
+      if (!dgOver && !dgDino.jumping) {
+        dgDino.vy = -13.5; dgDino.jumping = true;
+      } else if (dgOver) { dgReset(); }
+    }
+    function dgDuck(on) {
+      if (!dgOnDinoPage()) return;
+      if (!dgOver && !dgDino.jumping) dgDino.ducking = on;
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (!dgOnDinoPage()) return;
+      if (e.code === "Space" || e.code === "ArrowUp") { e.preventDefault(); dgJump(); }
+      if (e.code === "ArrowDown") { e.preventDefault(); dgDuck(true); }
+    });
+    document.addEventListener("keyup", function (e) {
+      if (e.code === "ArrowDown") dgDuck(false);
+    });
+    dCanvas.addEventListener("pointerdown", dgJump);
+
+    function dgSpawnOb() {
+      const w = 14 + Math.floor(Math.random() * 34);
+      const h = 28 + Math.floor(Math.random() * 20);
+      dgObstacles.push({ x: DW, y: DGROUND - h, w: w, h: h });
+    }
+    function dgSpawnCloud() {
+      dgClouds.push({ x: DW, y: 30 + Math.random() * 70, w: 46, h: 14 });
+    }
+    function dgHit(a, b) {
+      return a.x < b.x + b.w && a.x + a.w > b.x &&
+             a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+
+    function dgDrawDino() {
+      dctx.fillStyle = "#333";
+      if (dgDino.ducking && !dgDino.jumping) {
+        const y = dgDino.y - 26;
+        dctx.fillRect(dgDino.x + 4, y, 52, 22);
+        dctx.fillRect(dgDino.x + 44, y - 6, 18, 14);
+        dctx.fillStyle = "#fff";
+        dctx.fillRect(dgDino.x + 54, y - 2, 5, 5);
+        dctx.fillStyle = "#333";
+        const leg = dgFrame % 18 < 9 ? 0 : 4;
+        dctx.fillRect(dgDino.x + 10, y + 20, 8, 6);
+        dctx.fillRect(dgDino.x + 30, y + 20 - leg, 8, 6);
+      } else {
+        const y = dgDino.y - dgDino.h;
+        dctx.fillRect(dgDino.x + 6, y + 14, 30, 24);
+        dctx.fillRect(dgDino.x + 28, y, 22, 20);
+        dctx.fillRect(dgDino.x + 44, y + 4, 10, 10);
+        dctx.fillStyle = "#fff";
+        dctx.fillRect(dgDino.x + 42, y + 6, 5, 5);
+        dctx.fillStyle = "#333";
+        dctx.fillRect(dgDino.x + 34, y + 10, 4, 4);
+        dctx.fillStyle = "#555";
+        dctx.fillRect(dgDino.x + 10, y + 18, 6, 6);
+        dctx.fillRect(dgDino.x + 30, y + 26, 5, 5);
+        dctx.fillStyle = "#333";
+        if (dgDino.jumping) {
+          dctx.fillRect(dgDino.x + 8, y + 38, 10, 8);
+          dctx.fillRect(dgDino.x + 24, y + 38, 10, 8);
+        } else {
+          const leg = dgFrame % 16 < 8 ? 0 : 5;
+          dctx.fillRect(dgDino.x + 8, y + 38, 10, 10 - leg);
+          dctx.fillRect(dgDino.x + 24, y + 38 - leg, 10, 10);
+        }
+      }
+    }
+
+    function dgUpdate() {
+      dgFrame++;
+      if (!dgOver) {
+        dgDino.vy += dgDino.vy < 0 ? 0.6 : 1.25;
+        dgDino.y += dgDino.vy;
+        if (dgDino.y >= DGROUND) { dgDino.y = DGROUND; dgDino.jumping = false; dgDino.vy = 0; }
+        dgGround += dgSpeed;
+
+        const gap = 80 + Math.random() * 140;
+        if (dgFrame - dgLastOb > gap) { dgSpawnOb(); dgLastOb = dgFrame; }
+        for (const o of dgObstacles) o.x -= dgSpeed;
+        dgObstacles = dgObstacles.filter(function (o) { return o.x + o.w > 0; });
+
+        if (dgFrame - dgLastCloud > 180) { dgSpawnCloud(); dgLastCloud = dgFrame; }
+        for (const c of dgClouds) c.x -= dgSpeed * 0.3;
+        dgClouds = dgClouds.filter(function (c) { return c.x + c.w > 0; });
+
+        dgSpeed += 0.0015;
+        dgScore += 0.1;
+
+        const box = dgDino.ducking && !dgDino.jumping
+          ? { x: dgDino.x + 4, y: dgDino.y - 26, w: 52, h: 26 }
+          : { x: dgDino.x + 6, y: dgDino.y - dgDino.h + 4, w: 44, h: 44 };
+        for (const o of dgObstacles) { if (dgHit(box, o)) dgOver = true; }
+      }
+    }
+
+    function dgDraw() {
+      dctx.clearRect(0, 0, DW, DH);
+
+      dctx.fillStyle = "#cfcfcf";
+      for (const c of dgClouds) {
+        dctx.fillRect(c.x, c.y, c.w, c.h);
+        dctx.fillRect(c.x + 8, c.y - 6, c.w - 16, 6);
+        dctx.fillRect(c.x + 14, c.y + c.h, c.w - 28, 6);
+      }
+
+      dctx.strokeStyle = "#333";
+      dctx.lineWidth = 1;
+      dctx.beginPath(); dctx.moveTo(0, DGROUND); dctx.lineTo(DW, DGROUND); dctx.stroke();
+      dctx.fillStyle = "#888";
+      for (let i = -dgGround % 40; i < DW; i += 40) {
+        dctx.fillRect(i, DGROUND + 2, 16, 2);
+        dctx.fillRect(i + 22, DGROUND + 6, 8, 2);
+      }
+
+      for (const o of dgObstacles) {
+        dctx.fillStyle = "#2f2f2f";
+        dctx.fillRect(o.x, o.y, o.w, o.h);
+        dctx.fillStyle = "#4a4a4a";
+        dctx.fillRect(o.x + 2, o.y + 4, 3, 8);
+        dctx.fillRect(o.x + o.w - 5, o.y + 10, 3, 8);
+      }
+
+      dgDrawDino();
+
+      dctx.fillStyle = "#333";
+      dctx.font = "16px sans-serif";
+      dctx.textAlign = "right";
+      dctx.fillText("得分：" + Math.floor(dgScore), DW - 20, 30);
+
+      if (dgOver) {
+        dctx.textAlign = "center";
+        dctx.font = "bold 28px sans-serif";
+        dctx.fillText("游戏结束", DW / 2, DH / 2 - 10);
+        dctx.font = "16px sans-serif";
+        dctx.fillText("按空格 / 点击 重新开始", DW / 2, DH / 2 + 20);
+      }
+    }
+
+    function dgLoop() {
+      if (!dgRunning) return;
+      dgUpdate();
+      dgDraw();
+      dgAnimId = requestAnimationFrame(dgLoop);
+    }
+
+    window.dgStart = function () {
+      dgReset();
+      if (dgRunning) return;
+      dgRunning = true;
+      dgLoop();
+    };
+    window.dgStop = function () {
+      dgRunning = false;
+      if (dgAnimId) cancelAnimationFrame(dgAnimId);
+      dgAnimId = null;
+    };
+  </script>
+
+  <!-- ===== 游戏王抽卡机：双卡组（希望皇霍普 / 红莲） ===== -->
+  <script>
+  (function () {
+    /* ---------- 参数区：想调难度改这里 ---------- */
+    var RAR = [
+      { tag: "普通", glyph: "◆" },
+      { tag: "稀有", glyph: "★" },
+      { tag: "精良", glyph: "✦" },
+      { tag: "史诗", glyph: "❖" },
+      { tag: "传说", glyph: "✧" },
+      { tag: "神话", glyph: "✶" }
+    ];
+    // 六档出现概率（合计 1.0）：普通 47% / 稀有 27.5% / 精良 15% / 史诗 7.5% / 传说 2.6% / 神话 0.4%
+    var RATE = [0.47, 0.275, 0.15, 0.075, 0.026, 0.004];
+    var PRICE = [20, 50, 100, 200, 500, 1000];   // 各档卖价
+    var PITY_LEGEND = 90;    // 90 抽必出传说以上
+    var PITY_MYTHIC = 450;   // 450 抽必出神话
+    var COST1 = 50, COST10 = 500, COST20 = 1000, START_MONEY = 1000;
+    /* ------------------------------------------ */
+
+    /* ===== 卡池一：No.39 希望皇霍普（44 张） ===== */
+    var POOL_HOPE = [
+      { n: "SNo.0 希望皇 霍普·ZEXAL", r: 5, t: "多维怪兽 · 0阶" },
+      { n: "闪光No.39 希望皇霍普ONE", r: 5, t: "多维怪兽 · 1阶" },
+      { n: "FNo.0 未来皇霍普·ZEXAL", r: 5, t: "多维怪兽 · 0阶" },
+      { n: "CNo.39 希望皇霍普雷·胜利", r: 5, t: "多维怪兽 · 5阶" },
+      { n: "No.99 希望皇霍普龙", r: 5, t: "多维怪兽 · 10阶" },
+
+      { n: "No.39 希望皇霍普", r: 4, t: "多维怪兽 · 4阶" },
+      { n: "CNo.39 希望皇霍普雷", r: 4, t: "多维怪兽 · 5阶" },
+      { n: "闪光No.39 希望皇霍普·雷光", r: 4, t: "多维怪兽 · 5阶" },
+      { n: "CNo.39 希望皇霍普雷V", r: 4, t: "多维怪兽 · 5阶" },
+      { n: "FNo.0 未来龙皇霍普", r: 4, t: "多维怪兽 · 0阶" },
+      { n: "No.38 希望魁龙 泰坦银河", r: 4, t: "多维怪兽 · 8阶" },
+
+      { n: "兽装合体 狮子霍普雷", r: 3, t: "多维怪兽 · 4阶" },
+      { n: "No.39 希望皇霍普·双", r: 3, t: "多维怪兽 · 4阶" },
+      { n: "No.39 希望皇霍普·升腾", r: 3, t: "多维怪兽 · 4阶" },
+      { n: "ZS-希望贤者", r: 3, t: "多维怪兽 · 4阶" },
+      { n: "ZS-升华贤者", r: 3, t: "效果怪兽 · 4星" },
+      { n: "ZW-天马双翼剑", r: 3, t: "异热同心武器 · 4星" },
+      { n: "ZW-雷神猛虎剑", r: 3, t: "异热同心武器 · 5星" },
+
+      { n: "希望皇 星光霍普", r: 2, t: "效果怪兽 · 4星" },
+      { n: "希望皇 拟声乌托邦", r: 2, t: "效果怪兽 · 4星" },
+      { n: "刷拉拉番长-我我我外套", r: 2, t: "效果怪兽 · 4星" },
+      { n: "怒怒怒矮人-隆隆隆手套", r: 2, t: "效果怪兽 · 4星" },
+      { n: "ZW-风神云龙剑", r: 2, t: "异热同心武器 · 5星" },
+      { n: "ZW-阿修罗副腕", r: 2, t: "异热同心武器 · 4星" },
+      { n: "ZW-玄武绝对圣盾", r: 2, t: "异热同心武器 · 4星" },
+      { n: "ZW-兽王狮子武装", r: 2, t: "异热同心武器 · 4星" },
+
+      { n: "我我我魔术师", r: 1, t: "效果怪兽 · 4星" },
+      { n: "我我我女孩", r: 1, t: "效果怪兽 · 4星" },
+      { n: "隆隆隆石人", r: 1, t: "效果怪兽 · 4星" },
+      { n: "隆隆隆巨人", r: 1, t: "多维怪兽 · 4阶" },
+      { n: "怒怒怒战士", r: 1, t: "效果怪兽 · 4星" },
+      { n: "刷拉拉骑士", r: 1, t: "效果怪兽 · 4星" },
+      { n: "拟声连携", r: 1, t: "通常魔法" },
+      { n: "拟声选择", r: 1, t: "通常魔法" },
+      { n: "加倍机会", r: 1, t: "通常魔法" },
+
+      { n: "异热同心力场", r: 0, t: "场地魔法" },
+      { n: "闪光抽卡", r: 0, t: "通常魔法" },
+      { n: "超量不可破屏障", r: 0, t: "通常陷阱" },
+      { n: "增援", r: 0, t: "通常魔法" },
+      { n: "灰流丽", r: 0, t: "效果怪兽 · 3星" },
+      { n: "增殖的G", r: 0, t: "效果怪兽 · 2星" },
+      { n: "墓穴的指名者", r: 0, t: "通常陷阱" },
+      { n: "抹杀的指名者", r: 0, t: "通常陷阱" },
+      { n: "三战之才", r: 0, t: "通常魔法" }
+    ];
+
+    /* ===== 卡池二：红莲（36 张，卡名按 OCG 中文译名） ===== */
+    var POOL_RED = [
+      { n: "琰魔龙王 红莲魔·厄", r: 5, t: "同步怪兽 · 12星" },
+      { n: "真红莲新星龙", r: 5, t: "同步怪兽 · 12星" },
+      { n: "琰魔龙 红莲魔·葬", r: 5, t: "同步怪兽 · 10星" },
+      { n: "红莲魔龙·暴君", r: 5, t: "同步怪兽 · 10星" },
+      { n: "救世魔龙", r: 5, t: "同步怪兽 · 10星" },
+
+      { n: "琰魔龙 红莲魔·渊", r: 4, t: "同步怪兽 · 9星" },
+      { n: "红莲魔龙", r: 4, t: "同步怪兽 · 8星" },
+      { n: "红莲魔龙·右红痕", r: 4, t: "同步怪兽 · 8星" },
+      { n: "琰魔龙 红莲魔", r: 4, t: "同步怪兽 · 8星" },
+      { n: "真红莲魔", r: 4, t: "同步怪兽 · 8星" },
+      { n: "红莲魔龙/爆裂体", r: 4, t: "效果怪兽 · 10星" },
+
+      { n: "深红剑士", r: 3, t: "同步怪兽 · 8星" },
+      { n: "红莲升龙", r: 3, t: "同步怪兽 · 6星" },
+      { n: "爆翼龙", r: 3, t: "同步怪兽 · 7星" },
+      { n: "恶魔混沌王", r: 3, t: "同步怪兽 · 7星" },
+      { n: "红莲魔斗士", r: 3, t: "效果怪兽 · 6星" },
+      { n: "大红莲魔斗士", r: 3, t: "效果怪兽 · 8星" },
+
+      { n: "深红共鸣者", r: 2, t: "调整怪兽 · 2星" },
+      { n: "真红共鸣者", r: 2, t: "调整怪兽 · 2星" },
+      { n: "创造共鸣者", r: 2, t: "调整怪兽 · 3星" },
+      { n: "强要共鸣者", r: 2, t: "调整怪兽 · 2星" },
+      { n: "镜子共鸣者", r: 2, t: "调整怪兽 · 1星" },
+      { n: "锁链共鸣者", r: 2, t: "调整怪兽 · 1星" },
+      { n: "时钟共鸣者", r: 2, t: "调整怪兽 · 3星" },
+      { n: "护罩共鸣者", r: 2, t: "调整怪兽 · 2星" },
+
+      { n: "呼唤共鸣者", r: 1, t: "通常魔法" },
+      { n: "指令共鸣者", r: 1, t: "通常魔法" },
+      { n: "共鸣者引擎", r: 1, t: "通常魔法" },
+      { n: "共鸣破", r: 1, t: "永续魔法" },
+      { n: "红莲魔龙之壶", r: 1, t: "通常魔法" },
+      { n: "深红狱防术", r: 1, t: "通常魔法" },
+      { n: "红莲霸权", r: 1, t: "通常陷阱" },
+
+      { n: "绯色之王", r: 0, t: "通常陷阱" },
+      { n: "真红短跑兽", r: 0, t: "效果怪兽 · 4星" },
+      { n: "绯红使魔", r: 0, t: "效果怪兽 · 4星" },
+      { n: "红莲魔兽 塔·伊沙", r: 0, t: "效果怪兽 · 3星" }
+    ];
+
+    var PACKS = {
+      hope: {
+        id: "hope",
+        title: "No.39 希望皇霍普",
+        key: "ygo_gacha_v7_hope",
+        pool: POOL_HOPE,
+        goalMoney: 8000,
+        goalSeen: 30,
+        goalMythic: 1,
+        tip: "希望皇霍普主题"
+      },
+      red: {
+        id: "red",
+        title: "红莲",
+        key: "ygo_gacha_v7_red",
+        pool: POOL_RED,
+        goalMoney: 8000,
+        goalSeen: 24,
+        goalMythic: 1,
+        tip: "红莲魔龙主题"
+      }
+    };
+
+    var cur = null;   // { cfg, state }
+
+    var sel = document.getElementById("gSelect");
+    var main = document.getElementById("gMain");
+    var titleEl = document.getElementById("gTitle");
+    var card = document.getElementById("gCard");
+    var front = document.getElementById("gFront");
+    var info = document.getElementById("gInfo");
+    var pityEl = document.getElementById("gPity");
+    var ten = document.getElementById("gTen");
+    var stat = document.getElementById("gStat");
+    var album = document.getElementById("gAlbum");
+    var moneyEl = document.getElementById("gMoney");
+    var goalsEl = document.getElementById("gGoals");
+    var modal = document.getElementById("gModal");
+    var overLayer = document.getElementById("gOver");
+    var overTitle = document.getElementById("gOverTitle");
+    var overSub = document.getElementById("gOverSub");
+    var overInfo = document.getElementById("gOverInfo");
+    var overBtn = document.getElementById("gOverBtn");
+    var busy = false;
+
+    function newState() {
+      return { pulls: 0, owned: {}, seen: {}, pity: 0, pityM: 0, money: START_MONEY, done: "" };
+    }
+
+    function save() {
+      try {
+        if (cur) localStorage.setItem(cur.cfg.key, JSON.stringify(cur.state));
+      } catch (e) {}
+    }
+
+    function countSeen() {
+      var n = 0, p = cur.cfg.pool, s = cur.state;
+      for (var i = 0; i < p.length; i++) { if (s.seen[p[i].n]) n++; }
+      return n;
+    }
+    function countMythic() {
+      var n = 0, p = cur.cfg.pool, s = cur.state;
+      for (var i = 0; i < p.length; i++) { if (p[i].r === 5 && s.seen[p[i].n]) n++; }
+      return n;
+    }
+
+    function fixMoney() {
+      var m = cur.state.money;
+      if (typeof m !== "number" || isNaN(m) || !isFinite(m)) cur.state.money = START_MONEY;
+    }
+
+    function renderGoals() {
+      var cfg = cur.cfg, st = cur.state;
+      var seen = countSeen(), myth = countMythic();
+      function box(ok, title, sub) {
+        return '<div class="g-goal' + (ok ? " ok" : "") + '"><b>' + title + "</b>" + sub + "</div>";
+      }
+      goalsEl.innerHTML =
+        box(st.money >= cfg.goalMoney, st.money + " / " + cfg.goalMoney, "金币") +
+        box(seen >= cfg.goalSeen, seen + " / " + cfg.pool.length, "图鉴（需 " + cfg.goalSeen + "）") +
+        box(myth >= cfg.goalMythic, myth + " / " + cfg.goalMythic, "神话卡种");
+    }
+
+    function renderStats() {
+      fixMoney();
+      var st = cur.state, cfg = cur.cfg;
+      var got = countSeen(), myth = countMythic();
+      stat.textContent = "抽卡 " + st.pulls + " 次 ｜ 图鉴 " + got + " / " + cfg.pool.length +
+                         " ｜ 神话 " + myth + " 种";
+      moneyEl.textContent = "金币：" + st.money;
+      var leftL = PITY_LEGEND - st.pity;
+      var leftM = PITY_MYTHIC - st.pityM;
+      pityEl.innerHTML =
+        "保底：再抽 " + (leftL > 0 ? leftL : 1) + " 次必出传说以上 ｜ " +
+        "再抽 " + (leftM > 0 ? leftM : 1) + " 次必出神话<br>" +
+        '<span style="color:#b8860b">概率：普通47% · 稀有27.5% · 精良15% · 史诗7.5% · 传说2.6% · 神话0.4%</span>';
+    }
+
+    function renderAlbum() {
+      if (!cur) return;
+      var st = cur.state, pool = cur.cfg.pool;
+      var html = "";
+      pool.slice().sort(function (a, b) { return b.r - a.r; }).forEach(function (c) {
+        var cnt = st.owned[c.n] || 0;
+        if (st.seen[c.n]) {
+          html += '<div class="g-slot own r' + c.r + '"><b>' + c.n + "</b><span>" +
+                  RAR[c.r].tag + " · 售价 " + PRICE[c.r] + " · 库存 " + cnt + "</span>";
+          if (cnt > 0) {
+            html += '<button class="g-sell" data-name="' + c.n + '">卖出 +' + PRICE[c.r] + "</button>";
+          }
+          html += "</div>";
+        } else {
+          html += '<div class="g-slot"><b>？？？</b><span>' + RAR[c.r].tag + " · 售价 " +
+                  PRICE[c.r] + "</span></div>";
+        }
+      });
+      album.innerHTML = html;
+      renderGoals();
+      renderStats();
+    }
+
+    function showCard(c) {
+      front.className = "g-face g-front r" + c.r;
+      front.innerHTML =
+        '<div class="g-rar">' + RAR[c.r].tag + "</div>" +
+        '<div class="g-art">' + RAR[c.r].glyph + "</div>" +
+        '<div class="g-name">' + c.n + "</div>" +
+        '<div class="g-type">' + c.t + " ｜ 售价 " + PRICE[c.r] + "</div>";
+    }
+
+    function resetCardView() {
+      card.className = "g-card";
+      front.className = "g-face g-front r0";
+      front.innerHTML = '<div class="g-rar">待抽取</div><div class="g-art">◆</div>' +
+                        '<div class="g-name">点下面按钮开包</div>' +
+                        '<div class="g-type">' + (cur ? cur.cfg.tip : "游戏王主题") + "</div>";
+      ten.innerHTML = "";
+    }
+
+    function finish() {
+      var cfg = cur.cfg, st = cur.state;
+      st.done = "win";
+      save();
+      overTitle.textContent = "恭喜通关";
+      overSub.textContent = cfg.title + "：金币、图鉴、神话卡三项全部达成";
+      overInfo.innerHTML =
+        "金币：<b>" + st.money + "</b> / " + cfg.goalMoney + "<br>" +
+        "图鉴：<b>" + countSeen() + "</b> / " + cfg.pool.length + "<br>" +
+        "神话卡：<b>" + countMythic() + "</b> 种<br>" +
+        "累计抽卡：" + st.pulls + " 次";
+      overBtn.textContent = "重新开始";
+      overLayer.classList.add("show");
+    }
+
+    function checkResult() {
+      if (cur.state.done) return;
+      var cfg = cur.cfg;
+      if (cur.state.money >= cfg.goalMoney &&
+          countSeen() >= cfg.goalSeen &&
+          countMythic() >= cfg.goalMythic) {
+        finish();
+      }
+    }
+
+    function fullReset() {
+      cur.state = newState();
+      save();
+      overLayer.classList.remove("show");
+      modal.classList.remove("show");
+      resetCardView();
+      info.textContent = "已重新开始：金币 1000，图鉴归零";
+      renderAlbum();
+    }
+
+    function pickRarity() {
+      if (cur.state.pityM >= PITY_MYTHIC) return 5;
+      if (cur.state.pity >= PITY_LEGEND) return 4;
+      var x = Math.random(), acc = 0;
+      for (var i = 0; i < RATE.length; i++) {
+        acc += RATE[i];
+        if (x < acc) return i;
+      }
+      return 0;
+    }
+
+    function takeCard(r) {
+      var pool = cur.cfg.pool, st = cur.state;
+      var list = pool.filter(function (c) { return c.r === r; });
+      if (!list.length) list = pool;
+      var c = list[Math.floor(Math.random() * list.length)];
+      st.pulls++;
+      st.owned[c.n] = (st.owned[c.n] || 0) + 1;
+      st.seen[c.n] = 1;
+      if (r === 5) { st.pity = 0; st.pityM = 0; }
+      else if (r === 4) { st.pity = 0; st.pityM++; }
+      else { st.pity++; st.pityM++; }
+      return c;
+    }
+
+    function doDraw(count) {
+      if (!cur) return;
+      fixMoney();
+      if (cur.state.done) return;
+      if (busy) { info.textContent = "正在抽卡，请稍等一下…"; return; }
+
+      var cost = COST1;
+      if (count === 10) cost = COST10;
+      if (count === 20) cost = COST20;
+
+      if (cur.state.money < cost) {
+        info.textContent = "金币不足，先把卡卖掉换金币";
+        return;
+      }
+
+      busy = true;
+      try {
+        cur.state.money -= cost;
+        ten.innerHTML = "";
+        card.className = "g-card";
+
+        var list = [];
+        for (var i = 0; i < count; i++) list.push(takeCard(pickRarity()));
+
+        if (count >= 10) {
+          var hasGood = false;
+          for (var k = 0; k < list.length; k++) { if (list[k].r >= 2) hasGood = true; }
+          if (!hasGood) list[list.length - 1] = takeCard(2);
+        }
+
+        var bestCard = list[0];
+        for (var j = 1; j < list.length; j++) {
+          if (list[j].r > bestCard.r) bestCard = list[j];
+        }
+
+        if (count > 1) {
+          var html = "";
+          for (var t = 0; t < list.length; t++) {
+            html += '<div class="g-mini r' + list[t].r + '" style="animation-delay:' + (t * 45) + 'ms">' +
+                    "<b>" + list[t].n + "</b>" + RAR[list[t].r].tag + "</div>";
+          }
+          ten.innerHTML = html;
+        }
+
+        renderAlbum();
+        save();
+
+        setTimeout(function () {
+          try {
+            showCard(bestCard);
+            card.className = "g-card r" + bestCard.r + " show";
+            info.textContent = (count > 1 ? count + " 连最高：" : "抽到：") +
+                               RAR[bestCard.r].tag + "「" + bestCard.n + "」（售价 " + PRICE[bestCard.r] + "）";
+            checkResult();
+          } catch (err) {
+            info.textContent = "卡面显示出错：" + err.message;
+          } finally {
+            setTimeout(function () { busy = false; }, 400);
+          }
+        }, 240);
+      } catch (err) {
+        busy = false;
+        info.textContent = "抽卡出错，已恢复：" + err.message;
+      }
+    }
+
+    /* ---------- 卡组切换 ---------- */
+    function showSelect() {
+      sel.style.display = "block";
+      main.style.display = "none";
+    }
+
+    function loadPack(pid) {
+      var cfg = PACKS[pid];
+      if (!cfg) return;
+
+      var st = null;
+      try {
+        var raw = localStorage.getItem(cfg.key);
+        if (raw) {
+          var o = JSON.parse(raw);
+          if (o && typeof o.pulls === "number" && o.owned) st = o;
+        }
+      } catch (e) {}
+      if (!st) st = newState();
+      if (!st.seen) st.seen = {};
+      if (typeof st.pity !== "number") st.pity = 0;
+      if (typeof st.pityM !== "number") st.pityM = 0;
+      if (typeof st.money !== "number") st.money = START_MONEY;
+      if (typeof st.done !== "string") st.done = "";
+      for (var k in st.owned) { if (st.owned[k] > 0) st.seen[k] = 1; }
+
+      cur = { cfg: cfg, state: st };
+
+      sel.style.display = "none";
+      main.style.display = "block";
+      titleEl.textContent = cfg.title;
+      overLayer.classList.remove("show");
+      modal.classList.remove("show");
+      busy = false;
+      resetCardView();
+      info.textContent = "还没有抽过卡";
+      renderAlbum();
+      if (st.done) finish();
+    }
+
+    document.querySelectorAll("[data-pack]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        loadPack(this.dataset.pack);
+      });
+    });
+
+    document.getElementById("gBackSel").addEventListener("click", function () {
+      save();
+      showSelect();
+    });
+
+    /* ---------- 按钮 ---------- */
+    document.getElementById("gDraw1").addEventListener("click", function () { doDraw(1); });
+    document.getElementById("gDraw10").addEventListener("click", function () { doDraw(10); });
+    document.getElementById("gDraw20").addEventListener("click", function () { doDraw(20); });
+
+    album.addEventListener("click", function (e) {
+      if (!cur || cur.state.done) return;
+      var btn = e.target.closest(".g-sell");
+      if (!btn) return;
+      var name = btn.dataset.name;
+      var c = null, pool = cur.cfg.pool;
+      for (var i = 0; i < pool.length; i++) { if (pool[i].n === name) { c = pool[i]; break; } }
+      if (!c || !cur.state.owned[name]) return;
+      cur.state.owned[name]--;
+      if (cur.state.owned[name] <= 0) { delete cur.state.owned[name]; }
+      cur.state.money += PRICE[c.r];
+      info.textContent = "卖出「" + name + "」，+" + PRICE[c.r] + " 金币（图鉴不会丢）";
+      renderAlbum();
+      save();
+    });
+
+    document.getElementById("gSellAll").addEventListener("click", function () {
+      if (!cur || cur.state.done) return;
+      var total = 0, count = 0, pool = cur.cfg.pool, own = cur.state.owned;
+      pool.forEach(function (c) {
+        var n = own[c.n] || 0;
+        if (n > 0) {
+          total += n * PRICE[c.r];
+          count += n;
+          delete own[c.n];
+        }
+      });
+      if (count === 0) { info.textContent = "卡册里还没有卡可卖"; return; }
+      cur.state.money += total;
+      info.textContent = "一键卖出 " + count + " 张卡，+" + total + " 金币（图鉴保留）";
+      renderAlbum();
+      save();
+      checkResult();
+    });
+
+    document.getElementById("gReset").addEventListener("click", function () {
+      if (!cur) return;
+      if (!window.confirm("确定清空卡册库存吗？图鉴和金币会保留。")) return;
+      cur.state.owned = {};
+      save();
+      resetCardView();
+      info.textContent = "库存已清空，图鉴保留";
+      renderAlbum();
+    });
+
+    document.getElementById("gRestart").addEventListener("click", function () {
+      modal.classList.add("show");
+    });
+    document.getElementById("gNo").addEventListener("click", function () {
+      modal.classList.remove("show");
+    });
+    document.getElementById("gYes").addEventListener("click", function () {
+      fullReset();
+    });
+    overBtn.addEventListener("click", function () {
+      fullReset();
+    });
+
+    /* ---------- 与页面路由衔接 ---------- */
+    window.gachaOnShow = function () {
+      showSelect();
+    };
+    window.gachaOnHide = function () {
+      save();
+    };
+
+    showSelect();
+  })();
   </script>
 
 </body>
